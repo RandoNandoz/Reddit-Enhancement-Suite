@@ -236,7 +236,7 @@ export default ([
 			'no-process-env': 0,
 			'no-process-exit': 0,
 			'no-prototype-builtins': 0,
-			'no-restricted-globals': [2, 'alert'],
+			'no-restricted-globals': [2, 'alert', { name: 'requestIdleCallback', message: 'Safari lacks it; import it from lib/utils/idle instead.' }],
 			'no-restricted-modules': 0, // see import/no-nodejs-modules
 			'no-restricted-syntax': [2, ...restrictedSyntax, restrictedWeakTypes, restrictedTypeNames],
 			'no-shadow': 0,
