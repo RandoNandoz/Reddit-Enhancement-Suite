@@ -28,11 +28,13 @@
     "flow": "flow",
     "test": "rimraf dist/transpiled && flow-remove-types lib -q --out-dir dist/transpiled && cross-env NODE_ENV=test ava",
     "integration": "yarn build --browsers chrome,firefox && yarn integration-only",
-    "integration-only": "nightwatch --env"
+    "integration-only": "nightwatch --env",
+    "safari-audit": "node build/safariApiAudit.js dist/safari"
   },
   "browserslist": [
     "chrome 138",
-    "firefox 140"
+    "firefox 140",
+    "safari 18.4"
   ],
   "dependencies": {
     "dashjs": "5.3.0",
@@ -51,6 +53,7 @@
   "devDependencies": {
     "@eslint/compat": "2.1.1",
     "@eslint/js": "10.0.1",
+    "@mdn/browser-compat-data": "8.1.13",
     "ava": "8.4.0",
     "commander": "15.1.0",
     "cross-env": "10.1.0",
