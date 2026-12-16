@@ -24,6 +24,12 @@ test('findApiChains drops branches that are dead for the build target', async t 
 	t.deepEqual([...chains].sort(), ['chrome.action.setIcon', 'chrome.tabs.query']);
 });
 
+test('findApiChains reads apiToPromise(namespace, method) as namespace.method', async t => {
+	const chains = await findApiChains('apiToPromise(chrome.storage.local, "get")({}); apiToPromise(chrome.tabs, "sendMessage")(1, {});');
+	t.true(chains.has('chrome.storage.local.get'));
+	t.true(chains.has('chrome.tabs.sendMessage'));
+});
+
 test('resolveApi resolves event methods to their event and flags Safari-missing APIs', t => {
 	const { path, compat } = resolveApi('chrome.tabs.onUpdated.addListener');
 	t.is(path, 'tabs.onUpdated');

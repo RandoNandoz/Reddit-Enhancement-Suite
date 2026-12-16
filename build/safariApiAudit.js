@@ -43,10 +43,17 @@ export function isSupported(compat, minVersion) {
 	});
 }
 
-/** `chrome.a.b.c` member chains in `code`, after constant folding away dead branches. */
+/**
+ * `chrome.a.b.c` member chains in `code`, after constant folding away dead branches.
+ * `apiToPromise(chrome.a, "b")` counts as `chrome.a.b`.
+ */
 export async function findApiChains(code) {
 	const { code: folded } = await esbuild.transform(code, { minifySyntax: true });
-	return new Set(folded.match(/(?<![\w$./-])chrome(?:\.[A-Za-z_$][\w$]*)+/g) || []);
+	const chains = new Set(folded.match(/(?<![\w$./-])chrome(?:\.[A-Za-z_$][\w$]*)+/g) || []);
+	for (const [, namespace, method] of folded.matchAll(/(?<![\w$./-])(chrome(?:\.[A-Za-z_$][\w$]*)+),\s*"([A-Za-z_$][\w$]*)"/g)) {
+		chains.add(`${namespace}.${method}`);
+	}
+	return chains;
 }
 
 /**
