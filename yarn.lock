@@ -947,6 +947,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mdn/browser-compat-data@npm:8.1.13":
+  version: 8.1.13
+  resolution: "@mdn/browser-compat-data@npm:8.1.13"
+  checksum: 10c0/f6ef25bec526b65e6a68732f2ab25d2b2ef68923407a9fc7d69ab1cd1f1ddd3db993494b0f612fb43f182ec46281703d8092a4060f7e8cf3cd17d649179dd89c
+  languageName: node
+  linkType: hard
+
 "@nodelib/fs.scandir@npm:2.1.5":
   version: 2.1.5
   resolution: "@nodelib/fs.scandir@npm:2.1.5"
@@ -4096,6 +4103,7 @@ __metadata:
   dependencies:
     "@eslint/compat": "npm:2.1.1"
     "@eslint/js": "npm:10.0.1"
+    "@mdn/browser-compat-data": "npm:8.1.13"
     ava: "npm:8.4.0"
     commander: "npm:15.1.0"
     cross-env: "npm:10.1.0"

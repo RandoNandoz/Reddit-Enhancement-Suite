@@ -42,6 +42,11 @@ const targets = {
 		manifest: './firefox/manifest.json',
 		noSourcemap: true,
 	},
+	safari: {
+		browserName: 'safari',
+		browserMinVersion: '18.4',
+		manifest: './safari/manifest.json',
+	},
 }
 
 const options = commander.program
